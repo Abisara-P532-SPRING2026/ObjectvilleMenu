@@ -1,19 +1,19 @@
-import java.util.ArrayList;
+import java.util.Iterator;
 
 public class Main {
 
     public static void main(String[] args) {
-        PancakeHouseMenu pancakeHouseMenu = new PancakeHouseMenu();
-        DinerMenu dinerMenu = new DinerMenu();
+        Menu pancakeHouseMenu = new PancakeHouseMenu();
+        Menu dinerMenu = new DinerMenu();
 
-        System.out.println(" Combined Menu ");
-        MenuItem[] pancakeItems = pancakeHouseMenu.getItems();
-        for (int i = 0; i < pancakeItems.length; i++) {
-            printItem(pancakeItems[i]);
+        System.out.println("======== Menu ========");
+        Iterator<MenuItem> pancakeIt = pancakeHouseMenu.createIterator();
+        while (pancakeIt.hasNext()) {
+            printItem(pancakeIt.next());
         }
-        ArrayList<MenuItem> dinerItems = dinerMenu.getItems();
-        for (int i = 0; i < dinerItems.size(); i++) {
-            printItem(dinerItems.get(i));
+        Iterator<MenuItem> dinerIt = dinerMenu.createIterator();
+        while (dinerIt.hasNext()) {
+            printItem(dinerIt.next());
         }
     }
 

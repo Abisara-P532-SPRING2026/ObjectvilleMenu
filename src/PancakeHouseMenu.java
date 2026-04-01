@@ -1,4 +1,6 @@
-public class PancakeHouseMenu {
+import java.util.Iterator;
+
+public class PancakeHouseMenu implements Menu {
     private static final int MAX_ITEMS = 4;
     private final MenuItem[] items;
 
@@ -26,7 +28,8 @@ public class PancakeHouseMenu {
                 3.59);
     }
 
-    public MenuItem[] getItems() {
-        return items;
+    @Override
+    public Iterator<MenuItem> createIterator() {
+        return new PancakeHouseMenuIterator(items);
     }
 }

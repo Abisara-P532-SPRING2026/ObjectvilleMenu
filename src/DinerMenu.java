@@ -1,6 +1,7 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 
-public class DinerMenu {
+public class DinerMenu implements Menu {
     private final ArrayList<MenuItem> items;
 
     public DinerMenu() {
@@ -32,7 +33,8 @@ public class DinerMenu {
                 4.25));
     }
 
-    public ArrayList<MenuItem> getItems() {
-        return items;
+    @Override
+    public Iterator<MenuItem> createIterator() {
+        return new DinerMenuIterator(items);
     }
 }
