@@ -35,6 +35,6 @@ public class DinerMenu implements Menu {
 
     @Override
     public Iterator<MenuItem> createIterator() {
-        return new DinerMenuIterator(items);
+        return new AlternatingDinerMenuIterator(items);
     }
 }
