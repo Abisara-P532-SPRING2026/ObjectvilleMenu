@@ -1,4 +1,4 @@
-import java.util.List;
+import java.util.Iterator;
 
 public class Waitress {
     private final MenuComponent allMenus;
@@ -11,25 +11,20 @@ public class Waitress {
         allMenus.print();
     }
 
-    public void printVegetarianMenu() {
+
+    public void printVegetarianMenu2() {
         System.out.println("\nVEGETARIAN MENU");
         System.out.println("---------------------");
-        printVegetarianItems(allMenus);
-    }
 
-    private void printVegetarianItems(MenuComponent component) {
-        try {
-            List<MenuComponent> children = component.getChildren();
-            for (MenuComponent child : children) {
-                printVegetarianItems(child);
-            }
-        } catch (UnsupportedOperationException notComposite) {
+        Iterator<MenuComponent> iterator = new CompositeIterator(allMenus.createIterator());
+        while (iterator.hasNext()) {
+            MenuComponent component = iterator.next();
             try {
                 if (component.isVegetarian()) {
                     component.print();
                 }
             } catch (UnsupportedOperationException ignored) {
-                // Not a menu item; skip for vegetarian-only output.
+                // Not a MenuItem; skip.
             }
         }
     }

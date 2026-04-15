@@ -1,4 +1,4 @@
-import java.util.List;
+import java.util.Iterator;
 
 public abstract class MenuComponent {
 
@@ -11,10 +11,6 @@ public abstract class MenuComponent {
     }
 
     public MenuComponent getChild(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    public List<MenuComponent> getChildren() {
         throw new UnsupportedOperationException();
     }
 
@@ -31,6 +27,10 @@ public abstract class MenuComponent {
     }
 
     public boolean isVegetarian() {
+        throw new UnsupportedOperationException();
+    }
+
+    public Iterator<MenuComponent> createIterator() {
         throw new UnsupportedOperationException();
     }
 

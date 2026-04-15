@@ -48,6 +48,6 @@ public class Main {
 
         Waitress waitress = new Waitress(allMenus);
         waitress.printMenu();
-        waitress.printVegetarianMenu();
+        waitress.printVegetarianMenu2();
     }
 }

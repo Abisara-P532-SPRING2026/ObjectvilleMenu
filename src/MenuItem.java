@@ -1,3 +1,5 @@
+import java.util.Iterator;
+
 public class MenuItem extends MenuComponent {
 
     String name;
@@ -31,6 +33,11 @@ public class MenuItem extends MenuComponent {
     @Override
     public boolean isVegetarian() {
         return vegetarian;
+    }
+
+    @Override
+    public Iterator<MenuComponent> createIterator() {
+        return new NullIterator();
     }
 
     @Override
