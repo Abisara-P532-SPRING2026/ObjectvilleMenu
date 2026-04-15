@@ -1,3 +1,5 @@
+import java.util.List;
+
 public abstract class MenuComponent {
 
     public void add(MenuComponent menuComponent) {
@@ -9,6 +11,10 @@ public abstract class MenuComponent {
     }
 
     public MenuComponent getChild(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    public List<MenuComponent> getChildren() {
         throw new UnsupportedOperationException();
     }
 

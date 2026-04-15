@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 public class Menu extends MenuComponent {
 
@@ -27,6 +29,11 @@ public class Menu extends MenuComponent {
     }
 
     @Override
+    public List<MenuComponent> getChildren() {
+        return menuComponents;
+    }
+
+    @Override
     public String getName() {
         return name;
     }
@@ -42,8 +49,10 @@ public class Menu extends MenuComponent {
         System.out.println(", " + getDescription());
         System.out.println("---------------------");
 
-        for (MenuComponent component : menuComponents) {
-            component.print();
+        Iterator<MenuComponent> iterator = menuComponents.iterator();
+        while (iterator.hasNext()) {
+            MenuComponent menuComponent = iterator.next();
+            menuComponent.print();
         }
     }
 }
